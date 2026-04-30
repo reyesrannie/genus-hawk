@@ -182,11 +182,14 @@ const UserModal = () => {
 
   const mapAddPendingForm = () => {
     if (hasRun) return;
+
     const mapUser = {
       account_code: sedarData?.data?.find(
-        (item) => item?.general_info?.full_id_number === userData?.fullIdNo,
+        (item) =>
+          item?.general_info?.full_id_number ===
+          `${userData?.id_prefix}-${userData?.id_no}`,
       ),
-      account_name: userData?.fullname,
+      account_name: `${userData?.first_name} ${userData?.last_name}`,
       username: userData?.username,
     };
     Object.entries(mapUser).forEach(([key, value]) => {
